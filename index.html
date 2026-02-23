@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REGALITO 3 MONTHS</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top,#1a002b,#000);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* CONTENEDOR */
+.wrapper{
+    min-height:100vh;
+    padding:40px 20px 120px;
+    text-align:center;
+}
+
+.contenido{
+    background: rgba(0,0,0,0.4);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter: blur(8px);
+    max-width:500px;
+    margin:auto;
+}
+
+h1{ font-size:32px; }
+
+p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* BOTONES */
+button{
+    margin-top:20px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(45deg,#ff4081,#ff80ab);
+    color:white;
+    font-size:16px;
+}
+
+/* OCULTO */
+.oculto{
+    display:none;
+}
+
+/* OSITOS */
+.osito{
+    position:fixed;
+    bottom:10px;
+    width:90px;
+    animation: saltar 2s infinite;
+}
+.izq{ left:10px; }
+.der{ right:10px; }
+
+@keyframes saltar{
+    0%,100%{ transform:translateY(0);}
+    50%{ transform:translateY(-15px);}
+}
+
+/* CORAZONES */
+.heart{
+    position:fixed;
+    font-size:22px;
+    animation: subir 4s linear forwards;
+}
+@keyframes subir{
+    0%{ transform:translateY(0); opacity:1;}
+    100%{ transform:translateY(-600px); opacity:0;}
+}
+
+/* ESTRELLAS */
+.star{
+    position:fixed;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation: blink 2s infinite alternate;
+}
+@keyframes blink{
+    from{opacity:0.3}
+    to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="contenido">
+        <h1>Para Isis Mi AMOOR</h1>
+        <p id="texto"></p>
+
+        <button onclick="playMusic()">ACTIVA LA MUSICA MI AMOOR 🎵</button>
+
+        <br>
+
+        <button id="btnSecreto" class="oculto" onclick="pedirClave()">
+            VER MENSAJITO EXTRA SECRETO JEJEJEJ 🔒
+        </button>
+
+        <p id="mensajeSecreto" class="oculto"></p>
+    </div>
+
+</div>
+
+<img class="osito izq" src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG55.png">
+<img class="osito der" src="https://pngimg.com/uploads/teddy_bear/teddy_bear_PNG55.png">
+
+<audio id="musica" loop>
+    <source src="birdie.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* MUSICA */
+function playMusic(){
+    document.getElementById("musica").play();
+}
+
+/* TEXTO QUE SE ESCRIBE */
+const mensaje = `Hoy cumplimos tres meses y aunque para muchos podría parecer poco tiempo, para mí han sido de los meses más bonitos, más intensos y más especiales que he vivido. Porque desde que llegaste a mi vida todo cambió, cambió mi forma de pensar, de sentir y hasta de ver el futuro. Antes no imaginaba muchas cosas, pero ahora cuando pienso en lo que viene, en mis metas, en mis sueños y en lo que quiero lograr, siempre apareces tú en medio de todo, porque sinceramente quiero que mi futuro sea contigo.
+
+Sé que nuestra relación es a distancia y no es fácil. Hay días en los que me gustaría poder abrazarte, mirarte a los ojos, tomarte de la mano o simplemente sentarme contigo sin decir nada, solo sintiendo que estás ahí. A veces duele no poder hacerlo, no poder verte cuando quisiera, pero aun así elijo quedarme, elijo seguir amándote y elijo seguir construyendo esto contigo, porque lo que siento es real y vale completamente la pena.
+
+Algo que siempre me pasa es que cada vez que escucho una canción de amor, inmediatamente pienso en ti. No importa si es una canción triste, feliz o tranquila, siempre encuentro algo que me recuerda a nosotros, a tu forma de ser, a tu voz, a tu sonrisa y a todo lo que significas para mí. Es como si en cada letra estuvieras escondida tú, recordándome cuánto te amo y cuánto deseo algún día poder estar a tu lado.
+
+Y aunque hoy la distancia nos separe, tengo la esperanza muy fuerte dentro de mí de que llegará el día en que por fin podamos vernos, abrazarnos y sentir que todo este tiempo valió la pena. Ese día será uno de los más felices de mi vida, porque no solo estaré viendo a la persona que amo, sino también a la persona con la que quiero seguir construyendo mi historia.
+
+Gracias por estos tres meses, por tu paciencia, por tu cariño, por tu apoyo y por existir en mi vida. No sabes cuánto significas para mí, ni lo importante que eres en mi mundo. Te amo de una manera sincera, profunda y real, y pase lo que pase siempre voy a querer seguir caminando contigo Y por cierto Mi amoor despues de este mensaje hay una contraseña la pista es una cancion que sentimos y que nos hace sentir en el estomago y todo en minusculas  SUERTE EN DESIFRARLA TU PUEDES MI AMOOR <3.
+.`;
+
+let i = 0;
+function escribir(){
+    if(i < mensaje.length){
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribir,35);
+    } else {
+        document.getElementById("btnSecreto").style.display="inline-block";
+    }
+}
+escribir();
+
+/* MENSAJE SECRETO */
+function pedirClave(){
+    let clave = prompt("Ingresa la contraseña 💖");
+
+    if(clave === "butterflies"){   // CAMBIA AQUÍ TU CLAVE
+        document.getElementById("mensajeSecreto").style.display="block";
+        document.getElementById("mensajeSecreto").innerHTML =
+        "Te amo muchísimo ❤️ Gracias por existir y hacer mi mundo en una verdadera historia de amor, la que siempre soñe tener algun dia y hoy y siempre me la haces realidad, GRACIAS POR TODO MI AMOOR FELICES 3 MESES CORAZOOON <3 Muaaaaack.";
+    } else {
+        alert("Contraseña incorrecta 😢");
+    }
+}
+
+/* ESTRELLAS */
+for(let i=0;i<80;i++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(1+Math.random()*2)+"s";
+    document.body.appendChild(star);
+}
+
+/* CORAZONES */
+function lanzarCorazon(x){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left = x + "px";
+    heart.style.bottom = "80px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+
+setInterval(()=>lanzarCorazon(60),700);
+setInterval(()=>lanzarCorazon(window.innerWidth-80),800);
+
+</script>
+
+</body>
+</html>
